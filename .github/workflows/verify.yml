@@ -1,0 +1,28 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+env:
+  CLOUDFLARE_CF_FETCH_ENABLED: 'false'
+  RELEASE: '1'
+jobs:
+  packaged:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm --prefix jonahos-test ci
+      - run: npm run build && npm run build:copy && npm run demo:build
+      - run: git diff --exit-code -- crm/migrations docs/SCHEMA.md
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: npm run verify -- --browser

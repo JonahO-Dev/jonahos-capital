@@ -1,0 +1,3 @@
+# Optional for a local Wrangler sandbox. Set a fresh random 64-character lowercase hex string.
+OWNER_KEY=
+NAME=jonahos-capital-local

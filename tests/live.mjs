@@ -1,0 +1,24 @@
+// Updating the real JonahOS: a connection made before the update keeps working, with the same
+// memory tools and no CRM access until the owner connects again and chooses it.
+import assert from "node:assert/strict";
+import { createHash, randomBytes } from "node:crypto";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { Miniflare, convertV4MiniflareOptions } from "miniflare";
+// The running connector belongs to JonahOS and is not part of this folder. See README.md.
+if (!existsSync(new URL("../jonahos-live/index.js", import.meta.url))) { console.log("skipped: private connector upgrade fixture intentionally excluded from this edition"); process.exit(); }
+const [old = "/tmp/josbuild", now = new URL("../jonahos-live", import.meta.url).pathname] = process.argv.slice(2), key = randomBytes(32).toString("hex"), root = "https://memory.example", back = "https://claude.ai/api/mcp/auth_callback";
+const at = (dir) => convertV4MiniflareOptions({ workers: [{ name: "jonahos-memory", routes: ["memory.example/*"], compatibilityDate: "2026-12-01", compatibilityFlags: ["nodejs_compat", "global_fetch_strictly_public"], bindings: { OWNER_KEY: key }, d1Databases: { DB: "notes" }, kvNamespaces: { OAUTH_KV: "oauth" }, modules: [{ type: "ESModule", path: "index.js", contents: readFileSync(dir + "/index.js", "utf8") }, ...readdirSync(dir).filter((f) => f.endsWith(".html")).map((f) => ({ type: "Text", path: f, contents: readFileSync(dir + "/" + f, "utf8") }))] }] });
+const mf = new Miniflare(at(old)), db = await mf.getD1Database("DB", "jonahos-memory"), ask = (path, o) => mf.dispatchFetch(root + path, { redirect: "manual", ...o });
+for (const s of readFileSync(new URL("../jonahos-test/migrations/0001_memory.sql", import.meta.url), "utf8").split(";")) if (s.trim()) await db.prepare(s).run();
+const reg = await (await ask("/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ redirect_uris: [back], token_endpoint_auth_method: "none", client_name: "Claude", grant_types: ["authorization_code", "refresh_token"], response_types: ["code"] }) })).json(), verifier = randomBytes(32).toString("base64url");
+const form = await ask("/authorize?" + new URLSearchParams({ response_type: "code", client_id: reg.client_id, redirect_uri: back, state: "s", scope: "memory", resource: root + "/mcp", code_challenge_method: "S256", code_challenge: createHash("sha256").update(verifier).digest("base64url") })), page = await form.text(); if (!process.argv[4]) assert.doesNotMatch(page, /Recruiting CRM/);
+const res = await ask("/authorize", { method: "POST", headers: { Origin: root, Cookie: form.headers.get("Set-Cookie")?.split(";")[0] ?? "" }, body: new URLSearchParams({ handle: page.match(/name="handle" value="([^"]+)"/)[1], projects: "demo", write: "yes", key, decision: "approve" }) });
+const tok = await (await ask("/token", { method: "POST", body: new URLSearchParams({ grant_type: "authorization_code", code: new URL(res.headers.get("Location")).searchParams.get("code"), client_id: reg.client_id, redirect_uri: back, code_verifier: verifier, resource: root + "/mcp" }) })).json();
+const rpc = async (token, method, params) => (await (await ask("/mcp", { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json", Accept: "application/json, text/event-stream" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) })).json()).result;
+const look = async (token) => ({ hello: await rpc(token, "initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "x", version: "1" } }), tools: (await rpc(token, "tools/list", {})).tools });
+const before = await look(tok.access_token); await rpc(tok.access_token, "tools/call", { name: "save_memory", arguments: { project: "demo", key: "kept", body: "Saved before the update", kind: "status", source: "test", expected_version: 0 } });
+await mf.setOptions(at(now));
+const after = await look(tok.access_token); assert.equal(before.hello.serverInfo.version, process.argv[4] ?? "0.4.0"); assert.equal(after.hello.serverInfo.version, "0.5.1"); assert.deepEqual(after.tools, before.tools, "the same tools, word for word"); assert.equal(after.hello.instructions, before.hello.instructions, "and the same instructions");
+assert.match(JSON.stringify(await rpc(tok.access_token, "tools/call", { name: "memory_history", arguments: { project: "demo", key: "kept" } })), /Saved before the update/);
+const again = await (await ask("/token", { method: "POST", body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: tok.refresh_token, client_id: reg.client_id }) })).json(); assert.ok(again.access_token, "it can still renew itself"); assert.deepEqual((await look(again.access_token)).tools.filter((t) => t.name.startsWith("crm_")), []);
+console.log("1 live update check passed"); await mf.dispose(); process.exit();

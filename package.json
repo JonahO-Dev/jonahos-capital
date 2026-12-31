@@ -1,0 +1,44 @@
+{
+  "name": "jonahos-capital",
+  "version": "0.6.0-rc.3",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "An intelligent recruiting and relationship management platform for tracking applications, managing professional networks and maintaining meaningful connections.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/schema.mjs && node scripts/build.mjs && node scripts/preview.mjs",
+    "build:copy": "node scripts/connector.mjs",
+    "test": "node tests/server.mjs",
+    "test:assistants": "node tests/assistants.mjs",
+    "test:findings": "node tests/findings.mjs",
+    "test:review": "node tests/review.mjs",
+    "test:truth": "node tests/truth.mjs",
+    "test:audit": "node tests/audit.mjs",
+    "test:queue": "node tests/queue.mjs",
+    "test:sheet": "node tests/sheet.mjs",
+    "test:mail": "node tests/mail.mjs",
+    "test:prep": "node tests/prep.mjs",
+    "test:keep": "node tests/keep.mjs",
+    "test:size": "node tests/stress.mjs",
+    "test:live": "node tests/live.mjs",
+    "check:names": "node scripts/unknown.mjs",
+    "test:site": "python tests/site.py && python tests/actions.py && python tests/forms.py && python tests/network.py && python tests/auto.py && python tests/prep.py && python tests/keep.py && python tests/contrast.py",
+    "release": "npm run build && node scripts/release.mjs",
+    "deploy": "npm run build && wrangler deploy --config crm/wrangler.jsonc",
+    "demo": "node demo/serve.mjs",
+    "demo:build": "node demo/build.mjs",
+    "verify": "node scripts/verify.mjs",
+    "screenshots": "python3 demo/capture.py",
+    "test:capital": "node tests/capital.mjs"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.2",
+    "esbuild": "0.28.2",
+    "eslint-scope": "^8.4.0",
+    "miniflare": "5.20261217.1",
+    "wrangler": "4.177.0"
+  }
+}

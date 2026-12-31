@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible issue with fictional records
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic examples only. For security concerns, see SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Release, operating system and browser
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps from a fresh demo
+      description: Include the time zone for dates and the integration mode for sync issues.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed result
+    validations:
+      required: true

@@ -1,0 +1,16 @@
+name: Documentation feedback
+description: Identify a setup or usage step that needs clarification
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Guide and section
+    validations:
+      required: true
+  - type: textarea
+    id: unclear
+    attributes:
+      label: What you tried and what would help
+      description: Omit keys, account data and personal records.
+    validations:
+      required: true

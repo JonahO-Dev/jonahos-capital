@@ -1,0 +1,17 @@
+{
+  // Used only to publish from a computer. Run "npm run build" first, and put your own database ID below.
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "jonahos-capital",
+  "main": "dist/worker/worker.js",
+  "no_bundle": true,
+  "find_additional_modules": true,
+  "rules": [{ "type": "Text", "globs": ["**/*.txt"], "fallthrough": false }, { "type": "ESModule", "globs": ["**/*.js"], "fallthrough": false }],
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "placement": { "region": "aws:us-east-1" },
+  "vars": { "NAME": "jonahos-capital" },
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+  "d1_databases": [{ "binding": "DB", "database_name": "jonahos-capital-db", "database_id": "YOUR-DATABASE-ID" }]
+}

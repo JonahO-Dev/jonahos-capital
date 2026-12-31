@@ -1,0 +1,195 @@
+import{ORDER as _,SCHEMA as N,columns as A,current as P}from"./shared.js";import{save as Y}from"./shared.js";function C(u){let a=Object.fromEntries(_.map(r=>[r,new Map])),p=new Map,t=[],w={},s=(r,i,n)=>{a[i].set(n.id,n),
+p.set([i,n.id,n.version].join(),{type:i,id:n.id,version:n.version,seq:r,body:n}),w[i]=Math.max(w[i]??0,+n.id.slice(1))};if(u){u=P(u);for(let r of _)for(let i of u.tables[r]??[])s(1,r,Object.fromEntries(A(r).map((n,l)=>[n,
+i[l]])));p.clear();for(let[r,i,n,l,y]of u.revisions)p.set([r,i,n].join(),{type:r,id:i,version:n,seq:l,body:JSON.parse(y)});for(let r of u.changes)t.push({...r})}let v=r=>r&&{seq:r.seq,summary:r.summary,rows:[...p.values()].
+filter(i=>i.seq===r.seq).map(i=>({type:i.type,row:i.body}))},d={done:async r=>v(t.find(i=>i.request===r)),change:async r=>t.find(i=>i.seq===r),revisions:async r=>[...p.values()].filter(i=>i.seq===r),reader:async()=>{let r={};
+return{get:async(i,n)=>a[i].get(n)??null,where:async(i,n,l,y)=>[...a[i].values()].filter(e=>e[n]===l&&(y||!e.archived)),all:async i=>[...a[i].values()].filter(n=>!n.archived),nextId:async(i,n)=>n+String(r[i]=(r[i]??w[i]??
+0)+1).padStart(4,"0"),version:async(i,n,l)=>p.get([i,n,l].join())?.body??null}},write:async(r,i)=>{if(i.some(l=>p.has([l.type,l.row.id,l.row.version].join())))return 0;let n=t.length+1;t.push({seq:n,...r,undone:null}),r.
+undoes&&(t.find(l=>l.seq===r.undoes).undone=n);for(let l of i)s(n,l.type,l.row);return n}};return{save:r=>Y(d,r),log:t,rows:()=>Object.fromEntries(_.map(r=>[r,[...a[r].values()]])),history:(r,i)=>[...p.values()].filter(n=>n.
+type===r&&n.id===i).sort((n,l)=>l.version-n.version).map(n=>({...t.find(l=>l.seq===n.seq),version:n.version,body:n.body})),file:r=>({app:"high-finance-crm",format:N,...r,tables:Object.fromEntries(_.map(i=>[i,[...a[i].values()].
+map(n=>A(i).map(l=>n[l]??null))])),changes:t.map(i=>({...i})),revisions:[...p.values()].map(i=>[i.type,i.id,i.version,i.seq,JSON.stringify(i.body)])})}}import{shift as M}from"./shared.js";var S=(u,a)=>u.trim().split(`
+`).map(p=>Object.fromEntries(p.split("|").map((t,w)=>[a[w],t.trim()||null]))),x=S(`
+nor|Northfold Securities|bank|1|4
+pen|Penhallow & Co.|bank|1|3
+wex|Wexcombe Group|bank|1|3
+qui|Quillgate Partners|boutique|1
+mar|Marrowstone Credit|credit|1
+sal|Saltmarsh Capital|credit|2
+hal|Halden Pike|boutique|2
+jun|Juniper Rook|equity|2
+tid|Tidewell Bank|bank|2|5
+fer|Fernhill Bridge Program|program|2
+cob|Cobbleway Lending|credit|3
+lar|Larkmoor Advisors|boutique|3
+osp|Osprey Ledger|bank|3`,["key","name","kind","tier","cap"]),k=S(`
+maren|Maren Ashgrove|nor|Vice President|Leveraged Finance|New York|vp|named_email|You both ran track in high school|Training for the spring marathon. Prefers a call to email
+teodor|Teodor Vance|nor|Analyst|Leveraged Finance|New York|analyst|cold_email|Same business school|Started in the same seat you are applying for
+soren|Soren Blackwood|nor|Director|Equity Capital Markets|New York|director|cold_email||
+ines|Ines Calloway|mar|Principal|Direct Lending|New York|director|introduction|Maren worked with her for four years|Asked for your view on software lending. Follow up with one page
+ellis|Ellis Varga|mar|Analyst|Credit Research|San Francisco|analyst|cold_email||
+talia|Talia Voss|mar|Associate|Direct Lending|New York|associate|cold_email||
+dashiell|Dashiell Orr|qui|Associate|Restructuring|New York|associate|named_email|Finance club alumnus|Moved from law. Likes being asked how he made the switch
+wrenna|Wrenna Holt|qui|Managing Director|Restructuring|New York|md|event|Met at the fall restructuring panel|
+yara|Yara Pemberton|qui|Analyst|Mergers|San Francisco|analyst|cold_email|Same hometown|
+cassian|Cassian Abara|pen|Associate|Investment Banking|New York|associate|named_email|Finance club alumnus|Runs first rounds this year
+linnea|Linnea Park-Ames|pen|Analyst|Investment Banking|Chicago|analyst|cold_email||
+osric|Osric Bellweather|pen|Campus Recruiter|Recruiting|New York|recruiter|event||
+vesper|Vesper Lanning|pen|Vice President|Private Credit|New York|vp|cold_email||
+tamsin|Tamsin Colebrook|sal|Vice President|Direct Lending|Charlotte|vp|named_email|Same fellowship|Has two spaniels. Grew up near Asheville
+rafe|Rafe Lindqvist|sal|Analyst|Special Situations|New York|analyst|cold_email|Same business school|
+malachi|Malachi Thornbury|sal|Director|Direct Lending|Charlotte|director|cold_email||
+juno|Juno Merriweather|wex|Associate|Investment Banking|New York|associate|named_email|Same fellowship|
+idris|Idris Fontaine|wex|Executive Director|Markets|New York|director|cold_email||
+quentin|Quentin Marsden|wex|Vice President|Markets|New York|vp|cold_email||
+calla|Calla Whitlock|cob|Principal|Credit|Atlanta|partner|named_email|Guest speaker in your credit class|Values short, direct updates
+bram|Bram Ostrander|cob|Associate|Credit|Atlanta|associate|introduction||
+petra|Petra Lowenthal|hal|Associate|Mergers|Houston|associate|cold_email||
+rowan|Rowan Achterberg|hal|Analyst|Mergers|Houston|analyst|cold_email||
+silas|Silas Kettering|jun|Associate|Private Equity|Boston|associate|named_email|Finance club alumnus|
+isolde|Isolde Garrick|jun|Principal|Private Equity|Boston|partner|cold_email||
+odette|Odette Kinsley|tid|Vice President|Leveraged Finance|Charlotte|vp|named_email|Same business school|Offered to read your resume
+lorcan|Lorcan Reyes-Hart|tid|Analyst|Corporate Banking|Charlotte|analyst|cold_email||
+emeric|Emeric Shawcross|tid|Associate|Corporate Banking|Charlotte|associate|cold_email||
+mirela|Mirela Stanhope|osp|Associate|Debt Capital Markets|New York|associate|cold_email||
+hollis|Hollis Greyfield|osp|Vice President|Debt Capital Markets|New York|vp|cold_email||
+noor|Noor Castellane|lar|Associate|Advisory|Atlanta|associate|linkedin|Same business school|
+perrin|Perrin Lockridge|lar|Vice President|Advisory|Atlanta|vp|cold_email||
+august|August Finchley|fer|Program Director||Atlanta|other|program|Leads your cohort|
+zadie|Zadie Winslow||Retired credit investor||Atlanta|other|mentor|Your mentor since freshman year|Call her before accepting anything`,["key","name","firm","title","team","office","seniority","origin","connection","remem\
+ber"]),L=S(`
+lev|nor|Leveraged Finance Summer Analyst|Leveraged Finance|New York|NF-2201|3|3|2|yes
+ecm|nor|Equity Capital Markets Summer Analyst|Equity Capital Markets|New York|NF-2207|2|2|2|yes
+ibny|pen|Investment Banking Summer Analyst||New York|PC-118|3|3|2|yes
+ibch|pen|Investment Banking Summer Analyst||Chicago|PC-119|3|2|2|yes
+pcr|pen|Private Credit Summer Analyst|Private Credit|New York|PC-131|3|3|2|yes
+mkt|wex|Markets Summer Analyst|Markets|New York|WX-40|1|2|1|yes
+wib|wex|Investment Banking Summer Analyst||New York|WX-41|3|3|2|yes
+rx|qui|Restructuring Summer Analyst|Restructuring|New York||3|3|3|yes
+ma|qui|Mergers Summer Analyst|Mergers|San Francisco||2|2|3|yes
+pc|mar|Private Credit Summer Analyst|Direct Lending|New York||3|3|2|yes
+res|mar|Credit Research Summer Analyst|Credit Research|San Francisco||3|2|2|no|Open to master's students only
+dl|sal|Direct Lending Summer Analyst|Direct Lending|Charlotte||3|2|2|yes
+sit|sal|Special Situations Summer Analyst|Special Situations|New York||3|2|3|yes
+hma|hal|Mergers Summer Analyst|Mergers|Houston||2|1|2|yes
+pe|jun|Private Equity Summer Analyst|Private Equity|Boston||2|3|3|yes
+corp|tid|Corporate Banking Summer Analyst|Corporate Banking|Charlotte|TB-9|2|1|1|yes
+tlev|tid|Leveraged Finance Summer Analyst|Leveraged Finance|Charlotte|TB-12|3|2|2|yes
+cr|cob|Credit Summer Analyst|Credit|Atlanta||3|1|1|yes
+adv|lar|Advisory Summer Analyst|Advisory|Atlanta||1|1|1|yes
+dcm|osp|Debt Capital Markets Summer Analyst|Debt Capital Markets|New York||2|1|1|unclear|The posting does not state a class year`,["key","firm","name","team","office","requisition","fit","value","prep","eligible","why"]),
+F=S(`
+lev|deadline|3|confirmed|22
+pc|deadline|9|confirmed|22
+pcr|deadline|14|confirmed
+tlev|opens|6|reported
+ma|target|4|confirmed
+dcm|deadline|25|estimated
+res|deadline|18|confirmed`,["role","kind","in","certainty","hour"]),D=`
+75|website|step|adv|submitted
+74|website|sent|noor|first|cold
+70|website|sent|maren|first|named
+70|website|sent|teodor|first|cold
+69|website|reply|maren|personal
+66|website|chat|maren|email|Walked through her group. She likes candidates who can explain one deal simply. Said to apply early.
+64|website|sent|ellis|first|cold
+64|website|sent|petra|first|cold
+63|website|reply|petra|personal
+62|website|sent|calla|first|named
+61|website|reply|calla|personal
+60|website|step|cr|submitted
+59|website|chat|calla|email|Talked about how a small lender decides. She asked for a one-page view on a borrower.
+58|website|step|hma|submitted
+56|website|chat|petra|email|Quick call about the Houston office and the first round.
+55|website|sent|silas|first|named
+54|website|sent|isolde|first|cold
+54|mail|reply|isolde|bounce
+53|website|step|pe|submitted
+52|website|reply|silas|personal
+50|website|sent|ellis|follow_up|cold
+49|website|chat|silas|email|He was honest that they rarely take interns without a prior deal internship.
+47|website|sent|cassian|first|named
+46|website|reply|cassian|personal
+45|chatgpt|step|hma|interview|first
+44|website|chat|cassian|email|He runs first rounds. Expect one market question and one paper buyout.
+43|website|sent|soren|first|cold
+42|website|reply|soren|personal|Asked not to be contacted again
+41|website|sent|dashiell|first|named
+40|website|reply|dashiell|personal
+38|chatgpt|step|hma|rejected
+37|website|step|ecm|submitted
+36|website|chat|dashiell|email|Explained how his team splits lender and company work.
+35|website|sent|idris|first|cold
+35|website|sent|quentin|first|cold
+33|website|sent|odette|first|named
+32|website|reply|odette|personal
+31|website|step|wib|submitted
+31|website|step|mkt|submitted
+30|website|chat|odette|email|Offered to read the resume and to say when the posting opens.
+29|website|sent|vesper|first|cold
+28|mail|step|adv|withdrawn
+27|website|step|rx|submitted
+26|website|sent|tamsin|first|named
+25|website|reply|tamsin|personal
+24|mail|step|cr|interview|first
+23|website|chat|ines|introduction|Maren introduced you. She wants one page on software lending.
+22|website|chat|tamsin|email|Good talk about the Charlotte team. Take the direct lending role seriously.
+21|website|step|dl|submitted
+20|mail|step|wib|assessment
+19|website|sent|malachi|first|cold
+18|website|sent|juno|first|named
+17|website|reply|juno|personal
+16|website|sent|lorcan|first|cold
+16|website|sent|emeric|first|cold
+15|chatgpt|step|ecm|interview|first
+14|website|sent|linnea|first|cold
+14|mail|step|cr|interview|final
+13|website|step|corp|submitted
+12|website|step|ibny|submitted
+12|website|step|ibch|submitted
+12|mail|step|corp|receipt
+11|website|sent|mirela|first|cold
+10|mail|step|pe|rejected
+9|website|sent|hollis|first|cold
+9|website|sent|perrin|first|cold
+8|website|step|rx|interview|first
+7|website|sent|talia|first|cold
+6|claude|step|ecm|interview|second
+5|website|step|sit|submitted
+5|website|sent|rafe|first|cold
+4|mail|reply|rafe|personal|Happy to talk after the holidays
+4|mail|step|mkt|assessment
+3|website|sent|yara|first|cold
+2|mail|reply|yara|personal|Free next week for a call
+1|mail|step|cr|offer`.trim().split(`
+`).map(u=>u.split("|"));async function R(u){let a=e=>{let o=M(u,e),m=new Date(o+"T12:00:00Z").getUTCDay();return e>0&&m%6===0?M(o,m?2:1):o},p=C(),t={},w=(e,o)=>`${e}T${String(o).padStart(2,"0")}:00:00Z`,s=(e,o,m,c)=>({do:"\
+add",type:e,set:o,as:m,...c}),v=0,d=async(e,o,m,c,h=15)=>{let f=await p.save({request:`made-up-${String(++v).padStart(4,"0")}`,day:a(-e),at:w(a(-e),h).replace(":00:00",`:${String(v*7%60).padStart(2,"0")}:00`),who:o,owner:o!==
+"mail",changes:m,reason:c});return Object.assign(t,f.names),f},r=e=>e?t[e]??"@"+e:null;await d(80,"setup",[s("cycle",{name:"Summer 2028",kind:"summer",active:1},"now"),s("cycle",{name:"Summer 2027",kind:"summer",active:0},
+"before"),...x.map(({key:e,...o})=>s("firm",o,e))],"Made-up records"),await d(80,"setup",k.map(({key:e,firm:o,...m})=>s("person",{...m,firm:r(o),strength:"prospect",contact:"open"},e)),"Made-up records"),await d(80,"setu\
+p",[...k.filter(e=>e.firm).map((e,o)=>s("contact",{person:t[e.key],kind:"email",value:`${e.name.toLowerCase().replace(" ",".")}@example.com`,status:o%4?"unverified":"works"})),...k.filter(e=>/business school|fellowship|club/.
+test(e.connection)).map(e=>s("tie",{person:t[e.key],name:/club/.test(e.connection)?"Finance club":/fellowship/.test(e.connection)?"Fellowship":"Business school",kind:/club/.test(e.connection)?"club":/fellowship/.test(e.connection)?
+"program":"school"}))],"Made-up records"),await d(80,"setup",[...L.map(({key:e,firm:o,...m})=>s("role",{...m,firm:t[o],cycle:t.now,kind:"job"},e)),...F.map(e=>s("role_date",{role:"@"+e.role,kind:e.kind,day:a(+e.in),certainty:e.
+certainty,at:e.hour&&w(a(+e.in),e.hour),zone:e.hour&&"America/New_York"}))],"Made-up records"),await d(79,"website",[s("role",{firm:t.nor,cycle:t.before,name:"Sophomore Insight Program",kind:"job",office:"New York",eligible:"\
+yes"},"old"),s("application",{role:"@old",route:"cold"},"a_old"),s("stage",{application:"@a_old",stage:"submitted",day:a(-330),state:"done",certainty:"confirmed"}),s("stage",{application:"@a_old",stage:"rejected",day:a(-300),
+state:"done",certainty:"confirmed"})]),await d(79,"website",[s("role",{firm:t.fer,name:"Winter cohort",kind:"program",office:"Atlanta",eligible:"yes"},"cohort"),s("application",{role:"@cohort",route:"warm"},"a_cohort"),s(
+"stage",{application:"@a_cohort",stage:"registered",day:a(-79),state:"done",certainty:"confirmed"})]),await d(78,"website",[s("meeting",{name:"Mentor check-in",purpose:"mentoring",came_from:"existing",day:a(-78),state:"d\
+one",minutes:45},"m0"),s("meeting_person",{meeting:"@m0",person:t.zadie})]);let i=new Set(["lev","rx","dl","ecm","ibny","cr","corp"]),n={};for(let[e,o,m,c,h,f]of D){let g=a(-e),q={day:g,certainty:"confirmed",state:"done"};
+if(m==="step"){let b={...q,stage:h,round:f,state:h==="assessment"&&c==="mkt"?"scheduled":"done",mail:o==="mail"?`made-up-mail-${e}`:null};await d(e,o,t["a_"+c]?[s("stage",{application:t["a_"+c],...b})]:[s("application",{
+role:t[c],route:i.has(c)?"warm":"cold"},"a_"+c),s("stage",{application:"@a_"+c,...b})],o==="mail"?"Source: made-up email":null)}else if(m==="sent"){let b=await d(e,o,[s("attempt",{person:t[c],cycle:t.now,channel:"email",
+step:h,route:f,day:g,delivery:"sent",follows:h==="follow_up"?n[c]:null},"last")]);n[c]=b.names.last}else m==="reply"?await d(e,o,[s("reply",{person:t[c],attempt:n[c],kind:h,day:g,note:f})]):await d(e,o,[s("meeting",{name:k.
+find(b=>b.key===c).name,purpose:"networking",came_from:h,attempt:h==="email"?n[c]:null,day:g,state:"done",minutes:30},"m"),s("meeting_person",{meeting:"@m",person:t[c]}),s("note",{kind:"conversation",body:f,day:g,person:t[c],
+firm:r(k.find(b=>b.key===c).firm),meeting:"@m"})])}let l=(e,o)=>p.rows()[e].find(m=>m.id===t[o]),y=(e,o)=>({do:"edit",type:"person",id:t[e],version:l("person",e).version,set:o});return await d(4,"website",[y("maren",{strength:"\
+strong",next:"Tell her once the application is in",next_day:a(3)}),y("calla",{strength:"strong",next:"Thank her, whatever you decide"}),y("zadie",{strength:"strong",next:"Call about the Cobbleway offer",next_day:a(1)}),y(
+"august",{strength:"warm",last_day:a(-20)}),y("soren",{contact:"stop"}),y("bram",{strength:"responded",last_day:a(-24)}),y("wrenna",{strength:"contacted",last_day:a(-34)}),y("osric",{strength:"contacted",last_day:a(-40)})]),
+await d(4,"website",[s("intro",{giver:t.maren,other:t.ines,state:"made",day:a(-30),made_day:a(-25)}),s("intro",{giver:t.odette,other_name:"Her group head",state:"offered",day:a(-30)}),s("intro",{giver:t.calla,other:t.bram,
+state:"made",day:a(-40),made_day:a(-36)}),s("support",{person:t.maren,kind:"offered",note:"Said she would flag your application once it is in",day:a(-9)}),s("support",{person:t.tamsin,application:t.a_dl,kind:"flagged",day:a(
+-18)}),s("promise",{person:t.odette,who:"them",what:"Send comments on your resume",day:a(-12),follow_day:a(-1),state:"open"}),s("promise",{person:t.ines,who:"me",what:"Send one page on software lending",day:a(-23),follow_day:a(
+1),state:"open"}),s("promise",{person:t.maren,who:"them",what:"Flag your application to the team",day:a(-9),follow_day:a(5),state:"open"}),s("note",{kind:"asked",body:"How does the team decide which deals an intern sees?",
+day:a(-66),person:t.maren,firm:t.nor}),s("note",{kind:"advice",body:"Do not accept or decline anything on the first call. Ask for the date in writing.",day:a(-20),person:t.zadie})]),await d(3,"claude",[s("stage",{application:t.
+a_rx,stage:"interview",round:"second",day:a(5),at:w(a(5),16),state:"scheduled",certainty:"confirmed",note:"Two half-hour conversations"}),s("stage",{application:t.a_dl,stage:"interview",round:"first",day:a(5),at:w(a(5),16).
+replace(":00:00Z",":30:00Z"),state:"scheduled",certainty:"confirmed"}),s("meeting",{name:"Yara Pemberton",purpose:"networking",came_from:"email",attempt:n.yara,day:a(2),at:w(a(2),20),minutes:30,state:"scheduled"},"m1"),s(
+"meeting_person",{meeting:"@m1",person:t.yara}),s("assessment",{name:"Wexcombe numerical test",provider:"Example Tests",state:"open",due_day:a(2),due_at:w(a(2),22),reuse:1,note:"The score counts for both Wexcombe applica\
+tions"},"test"),s("assessment_use",{assessment:"@test",application:t.a_mkt}),s("assessment",{name:"Wexcombe video questions",state:"done",done_day:a(-17),good_until:a(150),reuse:1},"video"),s("assessment_use",{assessment:"\
+@video",application:t.a_wib})],"Source: made-up calendar"),await d(2,"website",[s("task",{name:"Finish the Marrowstone cover letter",due_day:a(4),kind:"follow_up",state:"open",level:"high",role:t.pc,firm:t.mar}),s("task",
+{name:"Check whether Osprey Ledger takes sophomores",due_day:a(6),kind:"follow_up",state:"open",level:"normal",role:t.dcm}),s("task",{name:"Upload the new transcript to two portals",due_day:a(1),kind:"portal",state:"open",
+level:"normal"}),s("task",{name:"Book the train to New York",due_day:a(3),kind:"reminder",state:"open",level:"low"})]),await d(1,"chatgpt",[s("question",{kind:"which_role",prompt:"Which Penhallow application moved to a f\
+irst round?",detail:"The made-up email says “Investment Banking Summer Analyst” and names no office.",state:"open"},null,{choices:[["New York","ibny"],["Chicago","ibch"]].map(([e,o])=>({say:e,changes:[s("stage",{application:t["\
+a_"+o],stage:"interview",round:"first",day:a(8),state:"scheduled",certainty:"reported"})]})).concat({say:"Neither",changes:[]})})],"Source: made-up email"),p}export{R as madeUp};
