@@ -26,9 +26,18 @@
   <a href="SECURITY.md">Security</a>
 </p>
 
+Capital helps students and professionals keep applications, contacts, conversations and follow-ups in one place. Follow a software engineering interview, compare consulting offices or prepare for an investment banking assessment. When recruiting slows down, the same workspace remembers the introductions, promises and personal milestones that matter to you.
+
+![JonahOS Capital walkthrough showing applications, contacts, follow-ups, the network map, interview prep, insights, questions, undo and dark mode](docs/images/capital-tour.gif)
+
+<p align="center"><em>A 38-second tour of all nine tabs with fictional data. <a href="docs/gallery.md">Browse the screenshots</a></em></p>
+
+<details>
+<summary>View the Today dashboard</summary>
+
 [![Today in JonahOS Capital with the next interview, a decision to review and recent updates](docs/images/today.png)](docs/gallery.md)
 
-Capital helps students and professionals keep applications, contacts, conversations and follow-ups in one place. Follow a software engineering interview, compare consulting offices or prepare for an investment banking assessment. When recruiting slows down, the same workspace remembers the introductions, promises and personal milestones that matter to you.
+</details>
 
 **Evaluation release.** The demo uses fictional records. On a fresh database, the first ordinary save protects your records from a sample reset. An explicitly loaded demo stays disposable. [Read the recovery guide](docs/operations.md) before using your own data.
 
