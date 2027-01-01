@@ -23,7 +23,7 @@ This runs the actual script with a simulated Google host and the local CRM. It n
 The script reads an existing email index and text folder in Google Drive. You supply the export process. There is no bundled Gmail or Outlook mailbox connection. The script has broad Drive read access. See [the file format and setup steps](../mail/README.md) and [classification rules](EMAIL.md).
 
 1. In a separate Apps Script project copy `mail/Code.gs` and its manifest. Fill in the private copy of `SETTINGS` with your HTTPS site, identifying names, skip list, school domains, workbook and folder IDs. Confirm the tab and time zone.
-2. Use **Theme and settings → Connect email**. Put the one-time email key in **Project Settings → Script Properties** as `key`. Run `connect`, then `checkNow` for an immediate check.
+2. Use **Theme and settings → Connect email**. Put the one-time email key in **Project Settings → Script Properties** as `key`. Test once with `checkNow`. Only then run `connect` to check again and start the timer.
 3. With fictional inputs, verify a receipt appears under **New since you last looked**. Check **Questions → Emails to read** for an unclear message. Inspect **Theme and settings → See what it did** after a run.
 4. Run `pause` and disconnect the integration on the website to stop it. Confirm the scheduled trigger is gone.
 

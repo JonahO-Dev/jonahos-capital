@@ -20,7 +20,7 @@
   <a href="#try-it-locally">Quick start</a> ·
   <a href="docs/gallery.md">Screenshots</a> ·
   <a href="docs/guide.md">User guide</a> ·
-  <a href="docs/install.md">Install</a> ·
+  <a href="docs/install.md">Step-by-step setup</a> ·
   <a href="docs/integrations.md">Integrations</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="SECURITY.md">Security</a>
@@ -31,6 +31,10 @@ Capital helps students and professionals keep applications, contacts, conversati
 ![JonahOS Capital walkthrough showing applications, contacts, follow-ups, the network map, interview prep, insights, questions, undo and dark mode](docs/images/capital-tour.gif)
 
 <p align="center"><em>A 38-second tour of all nine tabs with fictional data. <a href="docs/gallery.md">Browse the screenshots</a></em></p>
+
+[Download ZIP](https://github.com/JonahO-Dev/jonahos-capital/archive/refs/heads/main.zip) · [Version history](CHANGELOG.md)
+
+**[First installation →](docs/install.md)** Try the local website first. Then connect a private Cloudflare database, a Google Sheet or an approved mail export.
 
 <details>
 <summary>View the Today dashboard</summary>
@@ -48,6 +52,7 @@ Use Node.js 24 and a new directory. From the repository root, run
 ```bash
 npm ci
 npm run build
+npm run demo:build
 npm run demo
 ```
 
@@ -147,5 +152,4 @@ Released under the [MIT License](LICENSE). Dependencies keep their own licenses.
 
 ## Part of JonahOS
 
-[JonahOS Memory](https://github.com/JonahO-Dev/jonahos-shared-ai-memory) carries project context between assistants. Capital manages the underlying career and relationship records. Dot, the chief-of-staff project, can use an authorized connector where configured. These projects run independently. The public Memory repository does not install a Capital bridge.
-
+[JonahOS Memory](https://github.com/JonahO-Dev/jonahos-shared-ai-memory) carries project context between assistants. Capital manages the underlying career and relationship records. Dot, the chief-of-staff project, can use an authorized connector where configured. These projects run independently. The optional Memory adapter uses a private service binding and a separate CRM grant.

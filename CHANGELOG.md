@@ -1,8 +1,13 @@
 # Changelog
 
-This file distinguishes the proposed Capital candidate from the recovered application history. See [evidence by build](docs/versions.md) for source coverage. Dates below refer to development builds in Pacific time.
+This history covers the public edition and the application builds that preceded it. See [evidence by build](docs/versions.md) for source coverage. Dates below refer to development builds in Pacific time.
 
-## 0.6.0-rc.3 · Proposed release
+## Installation and walkthrough
+
+- Added [ZIP and local setup instructions](docs/install.md), including the preview build, the Cloudflare Worker, optional Google Sheets sync and mail export.
+- Linked the [nine-tab walkthrough](https://github.com/JonahO-Dev/jonahos-capital/commit/fb3eba1bb811c1b386537aad3687c6db90825106) from the README. Kept the [installation reference](docs/installation-reference.md) for operators.
+
+## 0.6.0-rc.3 · Public candidate
 
 - Completed the verification that RC2 left unfinished. The six application bundles are byte-identical to RC2.
 - Corrected tests that only passed on certain days or at certain hours. Two suites would have failed on every date from January 1, 2027.

@@ -30,11 +30,11 @@ If the text of an email is missing, the CRM goes by its subject and asks about t
    It is shown once.
 6. **Give the script the key.** Back in **Project Settings**, go down to **Script Properties**, choose **Add script property**, write
    `key` as the property, paste the key as the value, and save.
-7. **Start it.** In the editor, choose **connect** in the list beside **Debug**, then **Run**. Review the authorization screen against the supplied manifest and the code. Stop if the account, service or scopes differ from what you intended. Use a separate evaluation project with fictional Drive inputs.
+7. **Test once.** In the editor, choose **checkNow** in the list beside **Debug**, then **Run**. Review the authorization screen against the supplied manifest and the code. Stop if the account, service or scopes differ from what you intended. Use a separate evaluation project with fictional Drive inputs.
 
 **What success looks like:** the log at the bottom says how many emails it looked at, how many it saved and how many wait for your
 answer. On the website, **Theme and settings** says "Email read just now", and **Today** starts with **New since you last looked**.
-From then on it runs by itself every half hour, whether or not anything is open.
+After verifying the test, choose **connect** and run it once to perform an immediate check and start a half-hour timer. Choose **pause** to stop the timer.
 
 Never paste the key into a chat, a cell or a screenshot. If it gets out, make a new one on the website. The old one stops working.
 
