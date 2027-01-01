@@ -40,5 +40,10 @@
     "eslint-scope": "^8.4.0",
     "miniflare": "5.20261217.1",
     "wrangler": "4.177.0"
+  },
+  "overrides": {
+    "miniflare": {
+      "ws@8.23.1": "8.23.4"
+    }
   }
 }

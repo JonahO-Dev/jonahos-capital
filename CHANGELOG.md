@@ -2,6 +2,11 @@
 
 This history covers the public edition and the application builds that preceded it. See [evidence by build](docs/versions.md) for source coverage. Dates below refer to development builds in Pacific time.
 
+## Local development update
+
+- Updated Miniflare’s development-only `ws` resolution from `8.23.1` to `8.23.4` for [GHSA-8862-65x6-997w](https://github.com/advisories/GHSA-8862-65x6-997w) and [GHSA-25qv-j4h4-x525](https://github.com/advisories/GHSA-25qv-j4h4-x525).
+- Run `npm ci`, `npm ls ws` and `npm audit` at the root. Repeat in `jonahos-test` if using the reference connector. Application code, storage and permission scopes are unchanged.
+
 ## Installation and walkthrough
 
 - Added [ZIP and local setup instructions](docs/install.md), including the preview build, the Cloudflare Worker, optional Google Sheets sync and mail export.

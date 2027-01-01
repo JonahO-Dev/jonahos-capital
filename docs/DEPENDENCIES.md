@@ -13,9 +13,11 @@ The core Worker and browser bundle use first-party JavaScript, CSS and platform 
 | Model Context Protocol | @modelcontextprotocol/sdk 1.32.3 | Optional connector |
 | Validation | Zod 4.6.6 | Optional connector, patched |
 
-## Known advisory in development tooling
+## WebSocket dependency in local development
 
-As of December 30, 2026, `npm audit` reports high-severity denial-of-service advisories for `ws` 8.23.1, including [GHSA-25qv-j4h4-x525](https://github.com/advisories/GHSA-25qv-j4h4-x525). Miniflare 5.20261217.1 pins that version, and it was the latest Miniflare release on that date. Wrangler uses the same Miniflare. The package runs only in local development and tests. It is not in the Worker, the website or the connector bundle, and `npm audit --omit=dev` reports no vulnerabilities in either lockfile. Do not accept the `npm audit fix --force` suggestion, which moves Miniflare back two major versions. Update Miniflare and Wrangler together once a release includes `ws` 8.23.4 or later.
+Miniflare 5.20261217.1 requests `ws` 8.23.1. The root project and the optional `jonahos-test` connector each use a scoped npm override to select `8.23.4` for that dependency to address [GHSA-25qv-j4h4-x525](https://github.com/advisories/GHSA-25qv-j4h4-x525) and [GHSA-8862-65x6-997w](https://github.com/advisories/GHSA-8862-65x6-997w). Wrangler uses the same local runtime. The website, hosted Worker and reference connector bundles do not include it.
+
+Run `npm ci`, then `npm ls ws` and `npm audit`. Check the resolved version before starting a demo. Retire the override once the upstream toolchain includes a patched version and the clean install, audit and test suites pass.
 
 ## Install and check
 

@@ -18,7 +18,7 @@ These were defects in the tests. The application gave the correct answer each ti
 ## Known and accepted
 
 - **A save during a sample load.** On an empty installation, if one device confirms **Load made-up records** in the same instant as another device saves the first contact, both can be accepted. The contact is stored, but the load stops with an error, and trying the load again removes the contact. A contact saved before the load begins is safe, because the load is then refused.
-- **Development tooling.** `npm audit` reports advisories for `ws`, which the local runtime pins. It is not part of the application or the connector. See [dependencies](DEPENDENCIES.md).
+- **Development tooling.** The local runtime now resolves `ws` 8.23.4 through a scoped override. Check the installed version with `npm ls ws` after upgrades. See [dependencies](DEPENDENCIES.md).
 
 ## External checks carried forward
 

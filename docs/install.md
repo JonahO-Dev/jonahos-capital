@@ -4,7 +4,7 @@
 
 ## 1. Get the files
 
-1. [Download the repository ZIP](https://github.com/JonahO-Dev/jonahos-capital/archive/refs/heads/main.zip) for the current setup guide and examples. If you already extracted the setup kit, open `jonahos-capital`. Set up the offline demo, private Worker and optional integrations independently. The [tested application snapshot](https://github.com/JonahO-Dev/jonahos-capital/archive/fb3eba1bb811c1b386537aad3687c6db90825106.zip) contains the same application code with earlier documentation.
+1. [Download the repository ZIP](https://github.com/JonahO-Dev/jonahos-capital/archive/refs/heads/main.zip) for the current setup guide and examples. If you already extracted the setup kit, open `jonahos-capital`. Set up the offline demo, private Worker and optional integrations independently. Use the updated lockfile from the current ZIP for the local development tools. If you have an older setup kit, replace this component with the latest download in a fresh folder.
 2. Windows → right-click → **Extract All**. Mac → double-click. Keep the code in a private folder. Open it until you see `package.json`, `crm`, `sheet` and `mail` side by side.
 3. **Just browsing?** The setup kit includes a separate `Previews/JonahOS-Capital-Demo.html`. Open it in your browser. Choose **Contacts → All**, search for Elia Fern and try editing the sample. Reload to discard record changes. To build that page from source, use step 2.
 

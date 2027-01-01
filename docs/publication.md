@@ -19,7 +19,7 @@ Leave the homepage blank until an approved public demo exists.
 - [ ] Confirm the repository name, description, candidate version and historical ordering.
 - [x] Decide the license. The owner chose [MIT](../LICENSE) for the code on December 30, 2026. Dependencies keep their own licenses.
 - [ ] Review [the four fixes and outstanding external checks](findings.md). Require a passing clean run, or explicitly document each exception before a release.
-- [ ] Verify all screenshots, settings placeholders and generated assets with fictional records. Recheck dependency advisories against both lockfiles, including the [known one](DEPENDENCIES.md) in development tooling. Review every staged path for private material and credentials.
+- [ ] Verify all screenshots, settings placeholders and generated assets with fictional records. Recheck dependency advisories against both lockfiles, including the [development dependency override](DEPENDENCIES.md). Review every staged path for private material and credentials.
 - [ ] Check a new installation and backup restore. Verify live integrations only in separately authorized isolated accounts.
 - [ ] Enable private vulnerability reporting, a protected default branch and required review for releases. Confirm workflow permissions are read-only and no deployment secrets exist.
 - [ ] Review the local files with the owner. Obtain explicit approval before creating a remote, pushing, publishing, deploying, tagging or opening a public release.
